@@ -33,4 +33,21 @@ fn main() {
     let _oct = 0o77; // 63 = 56 + 7 = 8^1 * 7 + 8^0 * 7
     let _binary = 0b1111_0000; // 240 = 128 + 64 + 32 + 16 = 2^7 + 2^6 + 2^5 + 2^4
     let _byte = b'A'; // 65
+
+    // floating point IEEE-754
+
+    let _double = 2.0; // f64 by default
+    let _float: f32 = 2.0; // f32
+
+    // booleans
+
+    let _is_raining = true;
+    let _is_sunny: bool = false;
+
+    // char
+    // 4 bytes, Unicode
+
+    let _char_1 = 'Z';
+    let _char_2: char = 'C';
+    let _emoji = '🚀';
 }
