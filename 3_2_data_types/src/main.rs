@@ -5,6 +5,7 @@ fn main() {
 
     // signed integer
     // −2^(n − 1) to 2^(n − 1) − 1
+    // uses two complement repr
 
     let _signed_1: i8 = -1; // -128..=127
     let _signed_2: i16 = -2; // -32768..=32767
