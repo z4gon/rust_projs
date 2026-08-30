@@ -24,6 +24,13 @@ fn main() {
     let _unsigned_5: u128 = 5; // max 340282366920938463463374607431768211455
     let _unsigend_6: usize = 6; // arch dependent, 64x or 32x
 
+    // NOTE: never rely on integer overflow wrapping behavior
+
     // literals
+
     let _decimal = 98_222;
+    let _hex = 0xff; // 255 = 240 + 15 = 16^1 * 15 + 16^0 * 15
+    let _oct = 0o77; // 63 = 56 + 7 = 8^1 * 7 + 8^0 * 7
+    let _binary = 0b1111_0000; // 240 = 128 + 64 + 32 + 16 = 2^7 + 2^6 + 2^5 + 2^4
+    let _byte = b'A'; // 65
 }
