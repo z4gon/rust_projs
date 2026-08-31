@@ -1,4 +1,8 @@
+use std::io;
+
 fn main() {
+    // in Rust everything is on the stack, unless explicitly put in heaph using Box, Vec, Rc, Arc, etc
+
     // ------------------------------------
     // scalar
     // ------------------------------------
@@ -71,4 +75,52 @@ fn main() {
     println!("The tuple is a={}, b={}, c={}", a, b, c);
 
     let _unit_value = (); // represents empty value, empty return type
+
+    // arrays
+    // fixed length, homogeneous types, stack allocated
+
+    let _my_list = [1, 2, 3, 4, 5];
+
+    // not flexible like vec, vec can grow/shrink because lives in heap
+    let _months = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "November", "December"];
+
+    let _list_typed: [i32; 6] = [1, 2, 3, 4, 5, 6]; // [type;length]
+
+    // 5 elems all set to value 3
+    let _list_threes = [3; 5]; // [3, 3, 3, 3, 3]
+
+    // access
+    let _first = _my_list[0];
+    let _last = _my_list[1];
+
+    // invalid access
+    // 10 raises
+    // index out of bounds: the len is 5 but the index is 10
+    // other langs don't check this and let you access invalid memory
+    access_elem();
+
+    let mut _some_list = [1, 2, 3, 4, 5]; // mutable
+    _some_list[1] = 100;
+    println!("Value at pos [1] is: {}", _some_list[1]);
+}
+
+fn access_elem() {
+    let a = [1, 2, 3, 4, 5];
+
+    println!("Please enter an array index.");
+
+    let mut index = String::new();
+
+    io::stdin()
+        .read_line(&mut index)
+        .expect("Failed to read line");
+
+    let index: usize = index
+        .trim()
+        .parse()
+        .expect("Index entered is not a number");
+
+    let element = a[index];
+
+    println!("The value of the element at index {index} is: {element}");
 }
