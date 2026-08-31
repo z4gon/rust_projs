@@ -50,4 +50,25 @@ fn main() {
     let _char_1 = 'Z';
     let _char_2: char = 'C';
     let _emoji = '🚀';
+
+    // ------------------------------------
+    // compound
+    // ------------------------------------
+
+    // tuples
+    // fixed length
+
+    let _tuple_1: (i32, f64, u8) = (500, 6.4, 2);
+    let _tuple_2 = (200, 4.5, 3);
+
+    let (x, y, z) = _tuple_2; // destructure
+    println!("The tuple is x={}, y={}, z={}", x, y, z);
+
+    let w = (350, 23.1, 10);
+    let a = w.0; // acces with period
+    let b = w.1;
+    let c = w.2;
+    println!("The tuple is a={}, b={}, c={}", a, b, c);
+
+    let _unit_value = (); // represents empty value, empty return type
 }
