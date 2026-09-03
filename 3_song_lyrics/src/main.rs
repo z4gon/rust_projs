@@ -13,15 +13,17 @@ fn main() {
         "Two turtle doves,",
     ];
 
+    let days = [
+        "first",  "second",  "third",  "fourth",  "fifth",  "sixth",
+        "seventh",  "eighth",  "ninth",  "tenth",  "eleventh",  "twelfth",
+    ];
+
     for i in 0..12 {
-        println!("On the twelfth day of Christmas,");
+        println!("On the {} day of Christmas,", days[i]);
         println!("my true love sent to me");
 
         if i > 0 {
-            let from = 11 - i;
-            let to = 11;
-
-            for j in from..to {
+            for j in 11 - i..11 {
                 println!("{}", chunks[j]);
             }
         }
