@@ -16,23 +16,11 @@ fn fibonacci(n: u32) {
     let mut a = 0;
     let mut b = 1;
 
-    if n < 0 {
-        panic!();
-    }
-
-    if n < 2 {
-        let result = if n == 0 { a } else { b };
-        println!("Fibo({n}) = {result}");
-        return;
-    }
-
-    let mut i = 1;
-    while i < n {
+    for _i in 0..n {
         let x = a + b;
         a = b;
         b = x;
-
-        i += 1;
     }
-    println!("Fibo({n}) = {b}");
+
+    println!("Fibo({n}) = {a}");
 }
